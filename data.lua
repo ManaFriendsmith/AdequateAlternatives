@@ -18,6 +18,7 @@ data:extend({
         name = "adequate-alternatives-techs",
         data = {
             ["steel-rod"] = {name="steel-rod", weight=10, early=5},
+            ["steampunk-gear"] = {name="steampunk-gear", weight=10, vulcanus=5},
             ["wooden-rail"] = {name="wooden-rail", weight=5, early=5, gleba=5},
             ["steel-pipe"] = {name="steel-pipe", weight=10, early=5},
             ["raw-concrete"] = {name="raw-concrete", weight=10, early=5},
@@ -752,6 +753,49 @@ data:extend({
         unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
         effects = {
             {type = "unlock-recipe", recipe="steel-rod"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "steampunk-gear",
+        icons = {
+            {
+                icon = "__base__/graphics/icons/iron-gear-wheel.png",
+                icon_size = 64
+            },
+            {
+                icon = "__base__/graphics/icons/fluid/steam.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "crafting-with-fluid" },
+        enabled = false,
+        energy_required = 0.25,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        auto_recycle=false,
+        ingredients = {
+            {type="item", name="copper-plate", amount=2},
+            {type="fluid", name="steam", amount=5}
+        },
+        results = {
+            {type="item", name="iron-gear-wheel", amount=1}
+        },
+        allow_productivity = true
+    },
+    {
+        type = "technology",
+        name = "steampunk-gear",
+        icon = "__base__/graphics/technology/engine.png",
+        icon_size = 256,
+        prerequisites = {"automation-2"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="steampunk-gear"}
         },
         enabled = false
     },
