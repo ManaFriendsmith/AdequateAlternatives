@@ -2333,11 +2333,11 @@ data:extend({
         energy_required = mods["IfNickelMk2"] and 0.5 or 1,
         auto_recycle=false,
         ingredients = {
-            { type = "item", name = "transport-belt", amount = mods["IfNickelMk2"] and 1 or 2 },
+            { type = "item", name = "transport-belt", amount = mods["IfNickelMk2"] and 2 or 1 },
             { type = "item", name = "engine-unit", amount = 1 }
         },
         results = {
-            {type="item", name="fast-transport-belt", amount=mods["IfNickelMk2"] and 1 or 2}
+            {type="item", name="fast-transport-belt", amount=mods["IfNickelMk2"] and 2 or 1}
         }
     },
     {
@@ -2495,7 +2495,7 @@ data:extend({
         auto_recycle=false,
         ingredients = {
             { type = "item", name = "fast-splitter", amount = mods["IfNickelMk2"] and 2 or 1 },
-            { type = "item", name = "electric-engine-unit", amount = 1 },
+            { type = "item", name = "electric-engine-unit", amount = 2 },
             { type = "item", name = "advanced-circuit", amount = mods["IfNickelMk2"] and 20 or 10 }
         },
         results = {
