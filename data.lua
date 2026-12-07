@@ -145,7 +145,7 @@ data:extend({
         prerequisites = {mods["space-age"] and "promethium-science-pack" or "space-science-pack"},
         unit = {
             time = 30,
-            count_formula = "(2^L)*500",
+            count_formula = mods["space-age"] and "L*2000" or "L*500",
             ingredients = mods["space-age"] and {
                 {"automation-science-pack", 1},
                 {"logistic-science-pack", 1},
