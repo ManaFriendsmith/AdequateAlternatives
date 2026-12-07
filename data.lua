@@ -52,6 +52,7 @@ data:extend({
             ["pipe-bomb"] = {name="pipe-bomb", weight=10, combat=10, gleba=5},
             ["grenade-propelled-rocket"] = {name="grenade-propelled-rocket", weight=5, combat=1, gleba=5},
             ["copper-magazine"] = {name="copper-magazine", weight=10, combat=10},
+            ["sonar-artillery-shell"] = {name="sonar-artillery-shell", weight=5, combat=10, vulcanus=10},
             ["engine-transport-belt"] = {name="engine-transport-belt", weight=5, vulcanus=10},
             ["electric-engine-transport-belt"] = {name="electric-engine-transport-belt", weight=5, vulcanus=10},
             ["rainbowport"] = {name="rainbowport", weight=5, late=5},
@@ -2312,6 +2313,51 @@ data:extend({
         unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
         effects = {
             {type = "unlock-recipe", recipe="copper-magazine"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "sonar-artillery-shell",
+        icons = {
+            {
+                icon = "__base__/graphics/icons/artillery-shell.png",
+                icon_size = 64
+            },
+            {
+                icon = "__base__/graphics/icons/programmable-speaker.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "crafting" },
+        enabled = false,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        energy_required = 12,
+        auto_recycle=false,
+        ingredients = {
+            { type = "item", name = "programmable-speaker", amount = 1 },
+            { type = "item", name = "explosive-cannon-shell", amount = 2 },
+            { type = "item", name = "military-science-pack", amount = 1 },
+            { type = "item", name = "explosives", amount = 10 },
+            { type = "item", name = mods["space-age"] and "tungsten-plate" or "steel-plate", amount = 2 }
+        },
+        results = {
+            {type="item", name="artillery-shell", amount=1}
+        }
+    },
+    {
+        type = "technology",
+        name = "sonar-artillery-shell",
+        icon = "__base__/graphics/technology/artillery.png",
+        icon_size = 256,
+        prerequisites = {"artillery"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="sonar-artillery-shell"}
         },
         enabled = false
     },
