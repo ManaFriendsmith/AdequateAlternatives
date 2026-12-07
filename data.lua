@@ -1086,7 +1086,13 @@ data:extend({
         results = {
             {type="item", name="steel-plate", amount=2}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        crafting_machine_tint = {
+            primary = {0.5, 0.5, 1},
+            secondary = {1, 1, 1},
+            tertiary = {0, 0, 0},
+            quaternary = {0, 0, 0, 0.5}
+        },
     },
     {
         type = "technology",
