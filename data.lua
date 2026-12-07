@@ -2996,6 +2996,7 @@ end
 if not mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["iron-leaching"] = {name="iron-leaching", weight=3, early=1}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["copper-leaching"] = {name="copper-leaching", weight=3, early=1}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["bio-satellite"] = {name="bio-satellite", weight=10, late=10}
 
     data:extend({
         {
@@ -3092,6 +3093,53 @@ if not mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="leached-copper-plate"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "bio-satellite",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/satellite.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__AdequateAlternatives__/graphics/icons/biter-data.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 30,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "solar-panel",  amount = 40 },
+                { type = "item",  name = "lab",         amount = 40 },
+                { type = "fluid", name = "radar",       amount = 20 },
+                { type = "fluid", name = "royal-peanut-butter", amount = 1 },
+                { type = "fluid", name = "royal-jelly", amount = 1 }
+
+            },
+            results = {
+                {type="item", name="satellite", amount=1}
+            },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "bio-satellite",
+            icon = "__AdequateAlternatives__/graphics/technology/biter-nest-analysis.png",
+            icon_size = 256,
+            prerequisites = {"rocket-silo"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="bio-satellite"}
             },
             enabled = false
         }
