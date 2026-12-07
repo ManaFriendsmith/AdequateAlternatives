@@ -24,7 +24,9 @@ data:extend({
             ["raw-concrete"] = {name="raw-concrete", weight=10, early=5},
             ["insulated-wire"] = {name="insulated-wire", weight=10},
             ["stone-circuit"] = {name="stone-circuit", weight=10, early=5, fulgora=5},
-            ["modern-circuit"] = {name="modern-circuit", weight=10, nauvis=3, fulgora=5},
+            ["modern-circuit"] = { name = "modern-circuit", weight = 10, nauvis = 3, fulgora = 5 },
+            ["copper-to-iron-conversion"] = { name = "copper-to-iron-conversion", weight = 12, vulcanus = 10, late=5 },
+            ["iron-to-copper-conversion"] = { name = "iron-to-copper-conversion", weight = 12, vulcanus = 10, late=5 },
             ["coked-steel"] = {name="coked-steel", weight=10, vulcanus=5},
             ["difference-engine"] = {name="difference-engine", weight=5, vulcanus=5},
             ["cloud-computing"] = {name="cloud-computing", weight=5, fulgora=5},
@@ -1055,6 +1057,104 @@ data:extend({
         unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
         effects = {
             {type = "unlock-recipe", recipe="modern-circuit"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "iron-to-copper-conversion",
+        icons = {
+            {
+                icon = "__base__/graphics/icons/copper-ore.png",
+                icon_size = 64
+            },
+            {
+                icon = "__base__/graphics/icons/iron-ore.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "chemistry" },
+        enabled = false,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        energy_required = 50,
+        auto_recycle=false,
+        ingredients = {
+            { type = "item", name = "iron-ore", amount = 300 },
+            { type = "item", name = "production-science-pack", amount = 1 }
+        },
+        results = {
+            {type="item", name="copper-ore", amount=mods["space-age"] and 200 or 300 }
+        },
+        allow_quality=false,
+        crafting_machine_tint = {
+            primary = {1, 0.62, 0.5},
+            secondary = {1, 0.85, 0.8},
+            tertiary = {0.75, 0.75, 1},
+            quaternary = {0.5, 0.5, 1}
+        },
+    },
+    {
+        type = "technology",
+        name = "iron-to-copper-conversion",
+        icon = "__base__/graphics/technology/mining-productivity.png",
+        icon_size = 256,
+        prerequisites = {"production-science-pack"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="iron-to-copper-conversion"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "copper-to-iron-conversion",
+        icons = {
+            {
+                icon = "__base__/graphics/icons/iron-ore.png",
+                icon_size = 64
+            },
+            {
+                icon = "__base__/graphics/icons/copper-ore.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "chemistry" },
+        enabled = false,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        energy_required = 50,
+        auto_recycle=false,
+        ingredients = {
+            { type = "item", name = "copper-ore", amount = 300 },
+            { type = "item", name = "utility-science-pack", amount = 1 }
+        },
+        results = {
+            {type="item", name="iron-ore", amount=mods["space-age"] and 200 or 300 }
+        },
+        allow_quality=false,
+        crafting_machine_tint = {
+            primary = {1, 0.62, 0.5},
+            secondary = {1, 0.85, 0.8},
+            tertiary = {0.75, 0.75, 1},
+            quaternary = {0.5, 0.5, 1}
+        },
+    },
+    {
+        type = "technology",
+        name = "copper-to-iron-conversion",
+        icon = "__base__/graphics/technology/mining-productivity.png",
+        icon_size = 256,
+        prerequisites = {"utility-science-pack"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="copper-to-iron-conversion"}
         },
         enabled = false
     },
@@ -3366,6 +3466,9 @@ if mods["space-age"] then
     rm.AddRecipeCategory("stone-circuit", "electromagnetics")
     rm.AddRecipeCategory("modern-circuit", "electromagnetics")
     rm.AddRecipeCategory("offsite-processor", "electromagnetics")
+
+    rm.AddRecipeCategory("copper-to-iron-conversion", "metallurgy")
+    rm.AddRecipeCategory("iron-to-copper-conversion", "metallurgy")
 
     rm.AddRecipeCategory("coked-steel", "metallurgy")
     tm.AddUnlock("steel-plate-productivity", {type="change-recipe-productivity", recipe="coked-steel", change=0.1, hidden=true})
