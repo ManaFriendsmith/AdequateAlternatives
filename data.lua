@@ -30,6 +30,7 @@ data:extend({
             ["cloud-computing"] = {name="cloud-computing", weight=5, fulgora=5},
             ["oil-cut-gear"] = {name="oil-cut-gear", weight=10, fulgora=5},
             ["oil-cut-wire"] = {name="oil-cut-wire", weight=10, fulgora=5},
+            ["stirling-engine"] = {name="stirling-engine", weight=10, gleba=5, vulcanus=5},
             ["fuel-polymerization"] = {name="fuel-polymerization", weight=10, gleba=5},
             ["oil-hacking"] = {name="oil-hacking", weight=10, gleba=5},
             ["liquid-coalifaction"] = {name="liquid-coalifaction", weight=10, gleba=5, vulcanus=5},
@@ -1277,6 +1278,51 @@ data:extend({
         unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
         effects = {
             {type = "unlock-recipe", recipe="oil-cut-wire"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "stirling-engine",
+        icons = {
+            {
+                icon = "__base__/graphics/icons/engine-unit.png",
+                icon_size = 64
+            },
+            {
+                icon = "__base__/graphics/icons/fluid/iron-gear-wheel.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "crafting-with-fluid" },
+        enabled = false,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        energy_required = 12,
+        auto_recycle=false,
+        ingredients = {
+            { type = "item", name = "iron-gear-wheel", amount = 2 },
+            { type = "item", name = "iron-stick", amount = 4 },
+            { type = "item", name = "burner-inserter", amount = 1 },
+            { type = "fluid", name = "lubricant", amount = 5 }
+        },
+        results = {
+            {type="item", name="engine-unit", amount=1}
+        },
+        allow_productivity = true
+    },
+    {
+        type = "technology",
+        name = "stirling-engine",
+        icon = "__base__/graphics/technology/engine.png",
+        icon_size = 256,
+        prerequisites = {"lubricant"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="stirling-engine"}
         },
         enabled = false
     },
