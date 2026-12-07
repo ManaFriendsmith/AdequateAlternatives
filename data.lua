@@ -3106,7 +3106,7 @@ if not mods["space-age"] then
                     icon_size = 64
                 },
                 {
-                    icon = "__AdequateAlternatives__/graphics/icons/biter-data.png",
+                    icon = "__AdequateAlternatives__/graphics/icons/biter-nest-data.png",
                     icon_size = 64,
                     scale = 0.25,
                     shift = {8, -8}
@@ -3121,9 +3121,9 @@ if not mods["space-age"] then
             ingredients = {
                 { type = "item", name = "solar-panel",  amount = 40 },
                 { type = "item",  name = "lab",         amount = 40 },
-                { type = "fluid", name = "radar",       amount = 20 },
-                { type = "fluid", name = "royal-peanut-butter", amount = 1 },
-                { type = "fluid", name = "royal-jelly", amount = 1 }
+                { type = "item", name = "radar",       amount = 20 },
+                { type = "item", name = "royal-peanut-butter", amount = 1 },
+                { type = "item", name = "royal-jelly", amount = 1 }
 
             },
             results = {
