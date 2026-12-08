@@ -1392,7 +1392,7 @@ data:extend({
                 icon_size = 64
             },
             {
-                icon = "__base__/graphics/icons/fluid/iron-gear-wheel.png",
+                icon = "__base__/graphics/icons/iron-gear-wheel.png",
                 icon_size = 64,
                 scale = 0.25,
                 shift = {8, -8}
