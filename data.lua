@@ -3537,6 +3537,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["lithium-energy-storage"] = {name="lithium-energy-storage", weight=5, fulgora=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["supermotor"] = {name="supermotor", weight=10, fulgora=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["dark-pink-circuit"] = {name="dark-pink-circuit", weight=10, fulgora=5}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["superconducting-power-lines"] = {name="superconducting-power-lines", weight=5, fulgora=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["graphite-molds"] = {name="graphite-molds", weight=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["biosmelting"] = {name="biosmelting", weight=5, gleba=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["aerogel-foundation"] = {name="aerogel-foundation", weight=5, gleba=5}
@@ -3805,6 +3806,110 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="dark-pink-circuit"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "superconducting-medium-electric-pole",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/medium-electric-pole.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/superconductor.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting", "electromagnetics" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 0.5,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "iron-stick", amount = 5 },
+                { type = "item", name = "superconductor", amount = 1 }
+            },
+            results = {
+                {type="item", name="medium-electric-pole", amount=1}
+            }
+        },
+        {
+            type = "recipe",
+            name = "superconducting-big-electric-pole",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/big-electric-pole.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/superconductor.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting", "electromagnetics" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 0.5,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "iron-stick", amount = 6 },
+                { type = "item", name = "steel-plate", amount = 1 },
+                { type = "item", name = "superconductor", amount = 2 }
+            },
+            results = {
+                {type="item", name="big-electric-pole", amount=1}
+            }
+        },
+        {
+            type = "recipe",
+            name = "superconducting-substation",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/substation.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/superconductor.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting", "electromagnetics" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 0.5,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "steel-plate", amount = 2 },
+                { type = "item", name = "supercapacitor", amount = 1 },
+                { type = "item", name = "superconductor", amount = 3 }
+            },
+            results = {
+                {type="item", name="substation", amount=1}
+            }
+        },
+        {
+            type = "technology",
+            name = "superconducting-power-lines",
+            icon = "__base__/graphics/technology/electric-energy-distribution-1.png",
+            icon_size = 256,
+            prerequisites = {"electromagnetic-plant"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="superconducting-medium-electric-pole"},
+                {type = "unlock-recipe", recipe="superconducting-big-electric-pole"},
+                {type = "unlock-recipe", recipe="superconducting-substation"}
             },
             enabled = false
         },
