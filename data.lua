@@ -3524,6 +3524,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["herbal-planning"] = { name = "herbal-planning", weight = 5, gleba=5, late=5 }
     data.raw["mod-data"]["adequate-alternatives-techs"].data["stone-melting"] = {name="stone-melting", weight=6, vulcanus=8}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["tungsten-reinforced-structures"] = {name="tungsten-reinforced-structures", weight=5, vulcanus=10}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["tungsten-caride"] = {name="tungsten-caride", weight=5, vulcanus=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["adequate-alternatives-fabricator"] = {name="adequate-alternatives-fabricator", weight=5, gleba=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["hydroponic-soil-substitute"] = {name="hydroponic-soil-substitute", weight=10, gleba=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["furndry"] = {name="furndry", weight=5, late=5, vulcanus=10}
@@ -4121,6 +4122,50 @@ if mods["space-age"] then
                 {type = "unlock-recipe", recipe="tungsten-reinforced-brick"},
                 {type = "unlock-recipe", recipe="tungsten-reinforced-girder"},
                 {type="nothing", icon="__AdequateAlternatives__/graphics/icons/productivity-up.png", icon_size = 64, effect_description = {"adequate-alternatives-still-gets-productivity", {"recipe-name.tungsten-reinforced-girder"}, localised_technology_name("steel-plate-productivity")}}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "tungsten-caride",
+            icons = {
+                {
+                    icon = "__space-age__/graphics/icons/tungsten-carbide.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__base__/graphics/icons/car.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "metallurgy" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 8,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "tungsten-ore", amount = 9 },
+                { type = "item", name = "carbon", amount = 6 },
+                { type = "item", name = "car", amount = 1 }
+            },
+            results = {
+                {type="item", name="tungsten-carbide", amount=6}
+            },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "tungsten-caride",
+            icon = "__space-age__/graphics/technology/tungsten-carbide.png",
+            icon_size = 256,
+            prerequisites = {"foundry"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="tungsten-caride"}
             },
             enabled = false
         },
