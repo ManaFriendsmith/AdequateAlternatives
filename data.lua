@@ -3528,6 +3528,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["hydroponic-soil-substitute"] = {name="hydroponic-soil-substitute", weight=10, gleba=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["furndry"] = {name="furndry", weight=5, late=5, vulcanus=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["tungsten-magazine"] = {name="tungsten-magazine", weight=10, vulcanus=10, combat=5}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["composite-wall"] = {name="composite-wall", weight=5, vulcanus=10, combat=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["holmium-smelting"] = {name="holmium-smelting", weight=2, vulcanus=2, fulgora=8}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["artificial-conductor"] = {name="artificial-conductor", weight=3, fulgora=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["graphene-cable"] = {name="graphene-cable", weight=10, fulgora=5, gleba=5}
@@ -4143,6 +4144,48 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="tungsten-magazine"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "composite-wall",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/stone-wall.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/tungsten-carbide.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "crafting" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 2,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "refined-concrete", amount = 10 },
+                { type = "item", name = "tungsten-carbide", amount = 1 }
+            },
+            results = {
+                {type="item", name="stone-wall", amount=6}
+            }
+        },
+        {
+            type = "technology",
+            name = "composite-wall",
+            icon = "__base__/graphics/technology/stone-wall.png",
+            icon_size = 256,
+            prerequisites = {"tungsten-carbide"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="composite-wall"}
             },
             enabled = false
         },
