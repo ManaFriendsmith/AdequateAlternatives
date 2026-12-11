@@ -3,6 +3,7 @@ local sludge_drop = {filename = "__base__/sound/creatures/projectile-acid-burn-1
 local item_sounds = require("__base__/prototypes/item_sounds")
 local rm = require("__pf-functions__/recipe-manipulation")
 local tm = require("__pf-functions__/technology-manipulation")
+local misc = require("__pf-functions__/misc")
 
 local function localised_technology_name(tech)
     local proto = data.raw.technology[tech]
@@ -2242,7 +2243,7 @@ data:extend({
         auto_recycle=false,
         ingredients = {
             { type = "item", name = "car", amount = 2 },
-            { type = "item", name = "repair-pack", amount = 25 }
+            { type = "item", name = "repair-pack", amount = 20 }
         },
         results = {
             {type="item", name="locomotive", amount=1}
@@ -2528,7 +2529,7 @@ data:extend({
         enabled = false,
         allow_as_intermediate = false,
         allow_decomposition = false,
-        energy_required = mods["IfNickelMk2"] and 0.5 or 1,
+        energy_required = mods["IfNickelMk2"] and 1 or 0.5,
         auto_recycle=false,
         ingredients = {
             { type = "item", name = "transport-belt", amount = mods["IfNickelMk2"] and 2 or 1 },
@@ -2557,7 +2558,7 @@ data:extend({
         enabled = false,
         allow_as_intermediate = false,
         allow_decomposition = false,
-        energy_required = 1,
+        energy_required = 2,
         auto_recycle=false,
         ingredients = {
             { type = "item", name = "underground-belt", amount = 2 },
@@ -2586,7 +2587,7 @@ data:extend({
         enabled = false,
         allow_as_intermediate = false,
         allow_decomposition = false,
-        energy_required = 0.5,
+        energy_required = 2,
         auto_recycle=false,
         ingredients = {
             { type = "item", name = "splitter", amount = 1 },
@@ -2660,7 +2661,7 @@ data:extend({
         enabled = false,
         allow_as_intermediate = false,
         allow_decomposition = false,
-        energy_required = 0.5,
+        energy_required = 2,
         auto_recycle=false,
         ingredients = {
             { type = "item", name = "fast-underground-belt", amount = 2 },
@@ -2689,11 +2690,11 @@ data:extend({
         enabled = false,
         allow_as_intermediate = false,
         allow_decomposition = false,
-        energy_required = mods["IfNickelMk2"] and 2 or 1,
+        energy_required = mods["IfNickelMk2"] and 4 or 2,
         auto_recycle=false,
         ingredients = {
             { type = "item", name = "fast-splitter", amount = mods["IfNickelMk2"] and 2 or 1 },
-            { type = "item", name = "electric-engine-unit", amount = 2 },
+            { type = "item", name = "electric-engine-unit", amount = (mods["BrassTacksMk2"] and misc.difficulty == 3) and 4 or 2 },
             { type = "item", name = "advanced-circuit", amount = mods["IfNickelMk2"] and 20 or 10 }
         },
         results = {
