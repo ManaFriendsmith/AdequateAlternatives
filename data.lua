@@ -3511,6 +3511,7 @@ if mods["space-age"] then
     tm.AddUnlock("grenade-propelled-rocket", {type="nothing", icon="__AdequateAlternatives__/graphics/icons/productivity-up.png", icon_size = 64, effect_description = {"adequate-alternatives-still-gets-productivity", {"recipe-name.grenade-rocket-propellant"}, localised_technology_name("rocket-fuel-productivity")}})
 
     tm.AddUnlock("scrap-recycling-productivity", {type="change-recipe-productivity", recipe="scrap-smelting", change=0.1, hidden=true})
+    tm.AddUnlock("plastic-bar-productivity", {type="change-recipe-productivity", recipe="carboplastic", change=0.1, hidden=true})
 
     data.raw["mod-data"]["adequate-alternatives-techs"].data["express-module"] = {name="express-module", weight=5, late=5, gleba=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["energy-module"] = {name="energy-module", weight=5, late=5, gleba=5, fulgora=5}
@@ -3528,6 +3529,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["holmium-smelting"] = {name="holmium-smelting", weight=2, vulcanus=2, fulgora=8}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["artificial-conductor"] = {name="artificial-conductor", weight=3, fulgora=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["graphene-cable"] = {name="graphene-cable", weight=10, fulgora=5, gleba=5}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["carboplastic"] = {name="carboplastic", weight=10, gleba=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["quantum-cryogenic-plant"] = {name="quantum-cryogenic-plant", weight=1, fulgora=3, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["lithium-energy-storage"] = {name="lithium-energy-storage", weight=5, fulgora=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["supermotor"] = {name="supermotor", weight=10, fulgora=5}
@@ -4191,6 +4193,50 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="graphene-cable"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "carboplastic",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/plastic-bar.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/carbon.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "organic" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "carbon", amount = 3 },
+                { type = "fluid", name = "water", amount = 30 }
+            },
+            results = {
+                {type="item", name="plastic-bar", amount=2}},
+            },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "carboplastic",
+            icon = "__base__/graphics/technology/plastics.png",
+            icon_size = 256,
+            prerequisites = {"biochamber"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="carboplastic"},
+                {type="nothing", icon="__AdequateAlternatives__/graphics/icons/productivity-up.png", icon_size = 64, effect_description = {"adequate-alternatives-still-gets-productivity", {"recipe-name.carboplastic"}, localised_technology_name("plastic-bar-productivity")}}
             },
             enabled = false
         },
