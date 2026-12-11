@@ -4262,6 +4262,7 @@ if mods["space-age"] then
                 { type = "item", name = "plastic-bar", amount = 1 },
                 { type = "item", name = "carbon-fiber", amount = 1 }
             },
+            main_product = "superconductor",
             results = {
                 {type="item", name="superconductor", amount=2, shared_probability={min=0, max=0.25}},
                 {type="item", name="copper-cable", amount=2, shared_probability={min=0.25, max=1}}
