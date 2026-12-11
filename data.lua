@@ -4501,7 +4501,7 @@ if mods["space-age"] then
                 { type = "fluid", name = "water", amount = 30 }
             },
             results = {
-                {type="item", name="plastic-bar", amount=2}},
+                {type="item", name="plastic-bar", amount=2},
             },
             allow_productivity = true
         },
