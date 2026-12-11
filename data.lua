@@ -3512,6 +3512,7 @@ if mods["space-age"] then
 
     tm.AddUnlock("scrap-recycling-productivity", {type="change-recipe-productivity", recipe="scrap-smelting", change=0.1, hidden=true})
     tm.AddUnlock("plastic-bar-productivity", {type="change-recipe-productivity", recipe="carboplastic", change=0.1, hidden=true})
+    tm.AddUnlock("steel-plate-productivity", {type="change-recipe-productivity", recipe="tungsten-reinforced-girder", change=0.1, hidden=true})
 
     data.raw["mod-data"]["adequate-alternatives-techs"].data["express-module"] = {name="express-module", weight=5, late=5, gleba=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["energy-module"] = {name="energy-module", weight=5, late=5, gleba=5, fulgora=5}
@@ -3522,6 +3523,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["jelly-babies"] = {name="jelly-babies", weight=5, gleba=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["herbal-planning"] = { name = "herbal-planning", weight = 5, gleba=5, late=5 }
     data.raw["mod-data"]["adequate-alternatives-techs"].data["stone-melting"] = {name="stone-melting", weight=6, vulcanus=8}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["tungsten-reinforced-structures"] = {name="tungsten-reinforced-structures", weight=5, vulcanus=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["adequate-alternatives-fabricator"] = {name="adequate-alternatives-fabricator", weight=5, gleba=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["hydroponic-soil-substitute"] = {name="hydroponic-soil-substitute", weight=10, gleba=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["furndry"] = {name="furndry", weight=5, late=5, vulcanus=10}
@@ -3931,6 +3933,88 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="stone-melting"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "tungsten-reinforced-brick",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/refined-concrete.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/tungsten-plate.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "metallurgy" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 10,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "tungsten-plate", amount = 1 },
+                { type = "item", name = "stone-brick", amount = 5 },
+                { type = "fluid", name = "water", amount = 30 }
+            },
+            main_product = "refined-concrete",
+            results = {
+                {type="item", name="refined-concrete", amount=5},
+                {type="item", name="concrete", amount=10}
+            },
+        },
+
+        {
+            type = "recipe",
+            name = "tungsten-reinforced-girder",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/steel-plate.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/tungsten-plate.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "metallurgy" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 20,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "tungsten-plate", amount = 1 },
+                { type = "item", name = "iron-plate", amount = 5 },
+                { type = "fluid", name = "molten-iron", amount = 10 }
+            },
+            main_product = "steel-plate",
+            results = {
+                {type="item", name="steel-plate", amount=5},
+                {type="item", name="iron-stick", amount=10}
+            },
+            allow_productivity = true
+        },
+
+        {
+            type = "technology",
+            name = "tungsten-reinforced-structures",
+            icon = "__space-age__/graphics/technology/tungsten-steel.png",
+            icon_size = 256,
+            prerequisites = {"tungsten-steel"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="tungsten-reinforced-brick"},
+                {type = "unlock-recipe", recipe="tungsten-reinforced-girder"},
+                {type="nothing", icon="__AdequateAlternatives__/graphics/icons/productivity-up.png", icon_size = 64, effect_description = {"adequate-alternatives-still-gets-productivity", {"recipe-name.tungsten-reinforced-girder"}, localised_technology_name("steel-plate-productivity")}}
             },
             enabled = false
         },
