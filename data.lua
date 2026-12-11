@@ -3527,6 +3527,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["tungsten-magazine"] = {name="tungsten-magazine", weight=10, vulcanus=10, combat=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["holmium-smelting"] = {name="holmium-smelting", weight=2, vulcanus=2, fulgora=8}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["artificial-conductor"] = {name="artificial-conductor", weight=3, fulgora=10}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["graphene-cable"] = {name="graphene-cable", weight=10, fulgora=5, gleba=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["quantum-cryogenic-plant"] = {name="quantum-cryogenic-plant", weight=1, fulgora=3, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["lithium-energy-storage"] = {name="lithium-energy-storage", weight=5, fulgora=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["supermotor"] = {name="supermotor", weight=10, fulgora=5}
@@ -4144,6 +4145,52 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="artificial-conductor"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "graphene-cable",
+            icons = {
+                {
+                    icon = "__space-age__/graphics/icons/superconductor.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/carbon.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "electromagnetics" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 4,
+            auto_recycle = false,
+            ingredients = {
+                { type = "fluid", name = "electrolyte", amount = 1 },
+                { type = "item", name = "carbon", amount = 2 },
+                { type = "item", name = "plastic-bar", amount = 1 },
+                { type = "item", name = "carbon-fiber", amount = 1 }
+            },
+            results = {
+                {type="item", name="superconductor", amount=2, shared_probability={min=0, max=0.25}},
+                {type="item", name="copper-cable", amount=2, shared_probability={min=0.25, max=1}}
+            },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "graphene-cable",
+            icon = "__space-age__/graphics/technology/holmium-processing.png",
+            icon_size = 256,
+            prerequisites = {"electromagnetic-plant", "carbon-fiber"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="graphene-cable"}
             },
             enabled = false
         },
