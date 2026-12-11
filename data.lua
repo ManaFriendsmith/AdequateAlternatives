@@ -3526,6 +3526,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["furndry"] = {name="furndry", weight=5, late=5, vulcanus=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["tungsten-magazine"] = {name="tungsten-magazine", weight=10, vulcanus=10, combat=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["holmium-smelting"] = {name="holmium-smelting", weight=2, vulcanus=2, fulgora=8}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["artificial-conductor"] = {name="artificial-conductor", weight=3, fulgora=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["quantum-cryogenic-plant"] = {name="quantum-cryogenic-plant", weight=1, fulgora=3, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["lithium-energy-storage"] = {name="lithium-energy-storage", weight=5, fulgora=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["supermotor"] = {name="supermotor", weight=10, fulgora=5}
@@ -4097,6 +4098,52 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="holmium-smelting"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "artificial-conductor",
+            icons = {
+                {
+                    icon = "__space-age__/graphics/icons/superconductor.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__base__/graphics/icons/programmable-speaker.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "electromagnetics" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 10,
+            auto_recycle = false,
+            surface_conditions = { {property="magnetic-field", min=99} },
+            ingredients = {
+                { type = "item", name = "programmable-speaker", amount = 1 },
+                { type = "item", name = "decider-combinator", amount = 4 },
+                { type = "item", name = "arithmetic-combinator", amount = 4 },
+                { type = "item", name = "medium-electric-pole", amount = 1 },
+            },
+            results = {
+                {type="item", name="superconductor", amount=2}
+            },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "artificial-conductor",
+            icon = "__space-age__/graphics/technology/holmium-processing.png",
+            icon_size = 256,
+            prerequisites = {"electromagnetic-plant"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="artificial-conductor"}
             },
             enabled = false
         },
