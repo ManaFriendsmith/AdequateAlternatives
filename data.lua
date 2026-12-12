@@ -34,6 +34,7 @@ data:extend({
             ["oil-cut-gear"] = {name="oil-cut-gear", weight=10, fulgora=5},
             ["oil-cut-wire"] = {name="oil-cut-wire", weight=10, fulgora=5},
             ["stirling-engine"] = {name="stirling-engine", weight=10, gleba=5, vulcanus=5},
+            ["reverse-generator"] = {name="reverse-generator", weight=5, early=5, vulcanus=5},
             ["fuel-polymerization"] = {name="fuel-polymerization", weight=10, gleba=5},
             ["oil-hacking"] = {name="oil-hacking", weight=10, gleba=5},
             ["liquid-coalifaction"] = {name="liquid-coalifaction", weight=10, gleba=5, vulcanus=5},
@@ -1425,6 +1426,49 @@ data:extend({
         unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
         effects = {
             {type = "unlock-recipe", recipe="stirling-engine"}
+        },
+        enabled = false
+    },
+
+    {
+        type = "recipe",
+        name = "reverse-generator",
+        icons = {
+            {
+                icon = "__base__/graphics/icons/electric-engine-unit.png",
+                icon_size = 64
+            },
+            {
+                icon = "__base__/graphics/icons/repair-pack.png",
+                icon_size = 64,
+                scale = 0.25,
+                shift = {8, -8}
+            }
+        },
+        categories = { "crafting" },
+        enabled = false,
+        allow_as_intermediate = false,
+        allow_decomposition = false,
+        energy_required = 32,
+        auto_recycle=false,
+        ingredients = {
+            { type = "item", name = "steam-engine", amount = 1 },
+            { type = "item", name = "repair-pack", amount = 8 }
+        },
+        results = {
+            {type="item", name="electric-engine-unit", amount=8}
+        },
+        allow_productivity = true
+    },
+    {
+        type = "technology",
+        name = "reverse-generator",
+        icon = "__base__/graphics/technology/electric-engine.png",
+        icon_size = 256,
+        prerequisites = {"electric-engine"},
+        unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+        effects = {
+            {type = "unlock-recipe", recipe="reverse-generator"}
         },
         enabled = false
     },
