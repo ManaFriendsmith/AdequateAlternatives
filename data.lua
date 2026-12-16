@@ -3592,6 +3592,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["lava-electrolysis"] = {name="lava-electrolysis", weight=3, fulgora=5, vulcanus=5, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["gleba-reanimation"] = {name="gleba-reanimation", weight=5, gleba=5, fulgora=5, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["throughput-science-pack"] = {name="throughput-science-pack", weight=2, vulcanus=5, late=3}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["e-waste-science-pack"] = {name="e-waste-science-pack", weight=2, fulgora=5, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["fusion-science-pack"] = {name="fusion-science-pack", weight=2, fulgora=5, late=3}
 
     data:extend({
@@ -5395,6 +5396,54 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="throughput-science-pack"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "e-waste-science-pack",
+            icons = {
+                {
+                    icon = "__space-age__/graphics/icons/electromagnetic-science-pack.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__recycler__/graphics/icons/recycler.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "electromagnetics" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 30,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "recycler", amount = 1 },
+                { type = "item", name = "supercapacitor", amount = 10 },
+                { type = "item", name = "solar-panel", amount = 1 },
+            },
+            surface_conditions = {
+              {property = "magnetic-field", min=99, max=99}
+            },
+            results = {
+                {type="item", name="production-science-pack", amount=3},
+                {type="item", name="electromagnetic-science-pack", amount=3}
+            },
+            allow_productivity = true
+        },
+        {
+            type = "technology",
+            name = "e-waste-science-pack",
+            icon = "__space-age__/graphics/technology/electromagnetic-science-pack.png",
+            icon_size = 256,
+            prerequisites = {"turbo-transport-belt"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="e-waste-science-pack"}
             },
             enabled = false
         },
