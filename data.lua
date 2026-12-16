@@ -3586,6 +3586,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["graphite-molds"] = {name="graphite-molds", weight=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["biosmelting"] = {name="biosmelting", weight=5, gleba=5, vulcanus=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["aerogel-foundation"] = {name="aerogel-foundation", weight=5, gleba=5}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["bioflux-capacitor"] = {name="bioflux-capacitor", weight=5, gleba=5, fulgora=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["scrap-dredging"] = {name="scrap-dredging", weight=3, fulgora=5, gleba=2, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["scrap-smelting"] = {name="scrap-smelting", weight=1, fulgora=2, vulcanus=2, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["lava-electrolysis"] = {name="lava-electrolysis", weight=3, fulgora=5, vulcanus=5, late=3}
@@ -4867,6 +4868,50 @@ if mods["space-age"] then
             unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
             effects = {
                 {type = "unlock-recipe", recipe="aerogel-foundation"}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "bioflux-capacitor",
+            icons = {
+                {
+                    icon = "__space-age__/graphics/icons/supercapacitor.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/bioflux.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            categories = { "electromagnetics" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 12,
+            auto_recycle=false,
+            ingredients = {
+                { type = "item", name = "bioflux", amount = 1 },
+                { type = "item", name = "superconductor", amount = 3 },
+                { type = "item", name = "battery", amount = 2 },
+                { type = "fluid", name = "electrolyte", amount = 1 },
+            },
+            results = {
+                {type="item", name="supercapacitor", amount=1}
+            }
+        },
+        {
+            type = "technology",
+            name = "supercapacitor",
+            icon = "__base__/graphics/technology/battery.png",
+            icon_size = 256,
+            prerequisites = {"bioflux", "electromagnetic-plant"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="supercapacitor"}
             },
             enabled = false
         },
