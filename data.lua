@@ -748,6 +748,8 @@ data:extend({
         results = {
             {type="item", name="iron-stick", amount=mods["space-age"] and 12 or 10}
         },
+        lasermill_vanilla = { helium = -1, unlock = "steel-rod" },
+        lasermill_dlc = { helium = -1, unlock = "steel-rod" },
         allow_productivity = true
     },
     {
@@ -791,6 +793,8 @@ data:extend({
         results = {
             {type="item", name="iron-gear-wheel", amount=1}
         },
+        lasermill_vanilla = { helium = -1, unlock = "steampunk-gear" },
+        lasermill_dlc = { helium = -1, unlock = "steampunk-gear" },
         allow_productivity = true
     },
     {
@@ -875,7 +879,9 @@ data:extend({
         },
         results = {
             {type="item", name="pipe", amount=6}
-        }
+        },
+        lasermill_vanilla = { helium = -1, unlock = "steel-pipe" },
+        lasermill_dlc = { helium = -1, unlock = "steel-pipe" }
     },
     {
         type = "technology",
@@ -961,7 +967,9 @@ data:extend({
         results = {
             {type="item", name="copper-cable", amount=6}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_vanilla = { helium = -1, unlock = "insulated-wire" },
+        lasermill_dlc = { helium = -1, unlock = "insulated-wire" },
     },
     {
         type = "technology",
@@ -1004,7 +1012,9 @@ data:extend({
         results = {
             {type="item", name="electronic-circuit", amount=3}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_vanilla = { helium = -1, unlock = "stone-circuit" },
+        lasermill_dlc = { helium = -1, unlock = "stone-circuit" }
     },
     {
         type = "technology",
@@ -1048,7 +1058,9 @@ data:extend({
         results = {
             {type="item", name="electronic-circuit", amount=2}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_vanilla = { helium = -1, unlock = "modern-circuit" },
+        lasermill_dlc = { helium = -1, unlock = "modern-circuit" },
     },
     {
         type = "technology",
@@ -1241,7 +1253,8 @@ data:extend({
         results = {
             {type="item", name="processing-unit", amount=1}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_dlc = { helium = -1, unlock = "difference-engine", prod_research = {"processing-unit-productivity", 0.1, "hidden"} },
     },
     {
         type = "technology",
@@ -1328,6 +1341,8 @@ data:extend({
             {type="item", name="iron-gear-wheel", amount=3}
         },
         allow_productivity = true,
+        lasermill_vanilla = { helium = -1, unlock = "oil-cut-gear" },
+        lasermill_dlc = { helium = -1, unlock = "oil-cut-gear" }
     },
     {
         type = "technology",
@@ -1370,7 +1385,9 @@ data:extend({
         results = {
             {type="item", name="copper-cable", amount=7}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_vanilla = { helium = -1, unlock = "oil-cut-wire" },
+        lasermill_dlc = { helium = -1, unlock = "oil-cut-wire" }
     },
     {
         type = "technology",
@@ -1415,7 +1432,8 @@ data:extend({
         results = {
             {type="item", name="engine-unit", amount=1}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_dlc = { helium = -1, unlock = "stirling-engine" },
     },
     {
         type = "technology",
@@ -1458,7 +1476,8 @@ data:extend({
         results = {
             {type="item", name="electric-engine-unit", amount=8}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_dlc = { helium = -1, unlock = "reverse-generator" },
     },
     {
         type = "technology",
@@ -2834,7 +2853,9 @@ data:extend({
         },
         results = {
             {type="item", name="low-density-structure", amount=1}
-        }
+        },
+        lasermill_vanilla = { helium = -1.4, unlock = "low-density-stickture", convert=not mods["LunarLandings"], prod_research={"low-density-structure-productivity", 0.1, "hidden"} },
+        lasermill_dlc = { helium = -1, unlock = "low-density-stickture", prod_research={"low-density-structure-productivity", 0.1, "hidden"} },
     },
     {
         type = "technology",
@@ -3044,7 +3065,9 @@ data:extend({
         results = {
             {type="item", name="module-casing", amount=1}
         },
-        allow_productivity = true
+        allow_productivity = true,
+        lasermill_vanilla = { helium = -1, unlock = "standardised-modules" },
+        lasermill_dlc = { helium = -1, unlock = "standardised-modules" },
     },
     {
         type = "recipe",
@@ -3754,7 +3777,8 @@ if mods["space-age"] then
             results = {
                 {type="item", name="battery", amount=1}
             },
-            allow_productivity = true
+            allow_productivity = true,
+            lasermill_dlc = { helium = -1, unlock = "yumako-battery" },
         },
         {
             type = "technology",
@@ -3798,7 +3822,8 @@ if mods["space-age"] then
             results = {
                 {type="item", name="electric-engine-unit", amount=1}
             },
-            allow_productivity = true
+            allow_productivity = true,
+            lasermill_dlc = { helium = -1, unlock = "supermotor" },
         },
         {
             type = "technology",
@@ -3842,7 +3867,8 @@ if mods["space-age"] then
             results = {
                 {type="item", name="advanced-circuit", amount=2}
             },
-            allow_productivity = true
+            allow_productivity = true,
+            lasermill_dlc = { helium = -1, unlock = "dark-pink-circuit" },
         },
         {
             type = "technology",
