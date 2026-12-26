@@ -485,6 +485,7 @@ script.on_event(defines.events.on_entity_died, function(event)
     end
 end)
 
+--captive biter spawners that revert from starvation should not drop items
 script.on_event(defines.events.on_post_entity_died, function(event)
     local found = game.surfaces[event.surface_index].find_entities_filtered { position = event.position, name = "biter-spawner" }
     if not storage.expansion_bases then
