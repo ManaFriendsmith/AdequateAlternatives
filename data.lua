@@ -3601,6 +3601,7 @@ if mods["space-age"] then
     data.raw["mod-data"]["adequate-alternatives-techs"].data["artificial-conductor"] = {name="artificial-conductor", weight=3, fulgora=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["graphene-cable"] = {name="graphene-cable", weight=10, fulgora=5, gleba=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["carboplastic"] = {name="carboplastic", weight=10, gleba=10}
+    data.raw["mod-data"]["adequate-alternatives-techs"].data["seed-oil"] = {name="seed-oil", weight=10, gleba=10}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["quantum-cryogenic-plant"] = {name="quantum-cryogenic-plant", weight=1, fulgora=3, late=3}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["lithium-energy-storage"] = {name="lithium-energy-storage", weight=5, fulgora=5, late=5}
     data.raw["mod-data"]["adequate-alternatives-techs"].data["supermotor"] = {name="supermotor", weight=10, fulgora=5}
@@ -4587,6 +4588,117 @@ if mods["space-age"] then
             effects = {
                 {type = "unlock-recipe", recipe="carboplastic"},
                 {type="nothing", icon="__AdequateAlternatives__/graphics/icons/productivity-up.png", icon_size = 64, effect_description = {"adequate-alternatives-still-gets-productivity", {"recipe-name.carboplastic"}, localised_technology_name("plastic-bar-productivity")}}
+            },
+            enabled = false
+        },
+
+        {
+            type = "recipe",
+            name = "tree-seed-oil",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/fluid/lubricant.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/tree-seed.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            subgroup = "fluid-recipes",
+            order= "c[oil-products]-a[lubricant]-a",
+            categories = { "chemistry", "organic" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "tree-seed", amount = 1 }
+            },
+            results = {
+                {type="item", name="lubricant", amount=10},
+            },
+            allow_productivity = true,
+            crafting_machine_tint = table.deepcopy(data.raw.recipe.lubricant.crafting_machine_tint)
+        },
+        {
+            type = "recipe",
+            name = "yumako-seed-oil",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/fluid/lubricant.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/yumako-seed.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            subgroup = "fluid-recipes",
+            order= "c[oil-products]-a[lubricant]-b",
+            categories = { "chemistry", "organic" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "yumako-seed", amount = 1 }
+            },
+            results = {
+                {type="item", name="lubricant", amount=20},
+            },
+            allow_productivity = true,
+            crafting_machine_tint = table.deepcopy(data.raw.recipe.lubricant.crafting_machine_tint)
+        },
+        {
+            type = "recipe",
+            name = "jellynut-seed-oil",
+            icons = {
+                {
+                    icon = "__base__/graphics/icons/fluid/lubricant.png",
+                    icon_size = 64
+                },
+                {
+                    icon = "__space-age__/graphics/icons/jellynut-seed.png",
+                    icon_size = 64,
+                    scale = 0.25,
+                    shift = {8, -8}
+                }
+            },
+            subgroup = "fluid-recipes",
+            order= "c[oil-products]-a[lubricant]-c",
+            categories = { "chemistry", "organic" },
+            enabled = false,
+            allow_as_intermediate = false,
+            allow_decomposition = false,
+            energy_required = 1,
+            auto_recycle = false,
+            ingredients = {
+                { type = "item", name = "jellynut-seed", amount = 1 }
+            },
+            results = {
+                {type="item", name="lubricant", amount=20},
+            },
+            allow_productivity = true,
+            crafting_machine_tint = table.deepcopy(data.raw.recipe.lubricant.crafting_machine_tint)
+        },
+        {
+            type = "technology",
+            name = "seed-oil",
+            icon = "__base__/graphics/technology/lubricant.png",
+            icon_size = 256,
+            prerequisites = {"biochamber"},
+            unit = {time = 1, count = 1, ingredients = {{"dummy-tech-point", 1}}},
+            effects = {
+                {type = "unlock-recipe", recipe="tree-seed-oil"},
+                {type = "unlock-recipe", recipe="yumako-seed-oil"},
+                {type = "unlock-recipe", recipe="jellynut-seed-oil"}
             },
             enabled = false
         },
