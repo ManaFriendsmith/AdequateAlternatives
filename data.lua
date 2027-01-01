@@ -4376,7 +4376,7 @@ if mods["space-age"] then
             name = "composite-wall",
             icons = {
                 {
-                    icon = "__base__/graphics/icons/stone-wall.png",
+                    icon = "__base__/graphics/icons/wall.png",
                     icon_size = 64
                 },
                 {
@@ -4619,7 +4619,7 @@ if mods["space-age"] then
                 { type = "item", name = "tree-seed", amount = 1 }
             },
             results = {
-                {type="item", name="lubricant", amount=10},
+                {type="fluid", name="lubricant", amount=10},
             },
             allow_productivity = true,
             crafting_machine_tint = table.deepcopy(data.raw.recipe.lubricant.crafting_machine_tint)
@@ -4651,7 +4651,7 @@ if mods["space-age"] then
                 { type = "item", name = "yumako-seed", amount = 1 }
             },
             results = {
-                {type="item", name="lubricant", amount=20},
+                {type="fluid", name="lubricant", amount=20},
             },
             allow_productivity = true,
             crafting_machine_tint = table.deepcopy(data.raw.recipe.lubricant.crafting_machine_tint)
@@ -4683,7 +4683,7 @@ if mods["space-age"] then
                 { type = "item", name = "jellynut-seed", amount = 1 }
             },
             results = {
-                {type="item", name="lubricant", amount=20},
+                {type="fluid", name="lubricant", amount=20},
             },
             allow_productivity = true,
             crafting_machine_tint = table.deepcopy(data.raw.recipe.lubricant.crafting_machine_tint)
@@ -5571,6 +5571,7 @@ if mods["space-age"] then
                 {type="item", name="production-science-pack", amount=3},
                 {type="item", name="electromagnetic-science-pack", amount=3}
             },
+            main_product = "electromagnetic-science-pack",
             allow_productivity = true
         },
         {
